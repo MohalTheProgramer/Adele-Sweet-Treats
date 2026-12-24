@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adele's Sweet Creations | Every Bite is a Sweet Celebration</title>
+    <meta name="description" content="Bespoke cakes, biscuits, tarts & scones baked with love by Adele. Custom cake orders for weddings, birthdays & every sweet celebration.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        linen: '#FDF1E2',
+                        dolphin: '#655A7C',
+                        amethyst: '#AB92BF',
+                        'amethyst-dark': '#8E72A6',
+                        'amethyst-light': '#C5B0D6',
+                        'dolphin-light': '#7D7194',
+                        'linen-dark': '#F5E0C8',
+                    },
+                    fontFamily: {
+                        script: ['"Great Vibes"', 'cursive'],
+                        sans: ['Poppins', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 6s ease-in-out 2s infinite',
+                        'float-slow': 'float 8s ease-in-out 1s infinite',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'scale-in': 'scaleIn 0.5s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-20px) rotate(3deg)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        scaleIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.9)' },
+                            '100%': { opacity: '1', transform: 'scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #FDF1E2; }
+        ::-webkit-scrollbar-thumb { background: #AB92BF; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #655A7C; }
+        html { scroll-behavior: smooth; }
+
+        .butterfly-wing-left { animation: wingLeft 0.4s ease-in-out infinite alternate; transform-origin: right center; }
+        .butterfly-wing-right { animation: wingRight 0.4s ease-in-out infinite alternate; transform-origin: left center; }
+        @keyframes wingLeft { 0% { transform: rotateY(0deg); } 100% { transform: rotateY(60deg); } }
+        @keyframes wingRight { 0% { transform: rotateY(0deg); } 100% { transform: rotateY(-60deg); } }
+
+        .hero-parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        @media (max-width: 768px) { .hero-parallax { background-attachment: scroll; } }
+
+        .glass {
+            background: rgba(253, 241, 226, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(171, 146, 191, 0.2);
+        }
+
+        .form-input:focus {
+            box-shadow: 0 0 0 3px rgba(171, 146, 191, 0.3);
+            border-color: #AB92BF;
+        }
+
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .gallery-item:hover img { transform: scale(1.08); }
+
+        .btn-shine { position: relative; overflow: hidden; }
+        .btn-shine::after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
+            transform: rotate(30deg) translateX(-100%);
+            transition: transform 0.6s;
+        }
+        .btn-shine:hover::after { transform: rotate(30deg) translateX(100%); }
+
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        .modal-backdrop {
+            background: rgba(101, 90, 124, 0.6);
+            backdrop-filter: blur(4px);
+        }
+
+        .loader {
+            border: 3px solid rgba(171, 146, 191, 0.3);
+            border-top: 3px solid #655A7C;
+            border-radius: 50%;
+            width: 24px; height: 24px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .swirl-decoration { position: absolute; pointer-events: none; opacity: 0.15; }
+    </style>
+</head>
+<body class="font-sans text-dolphin bg-linen overflow-x-hidden">
+
+    <!-- ==================== NAVIGATION ==================== -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="#home" class="flex items-center space-x-3 group">
+                    <div class="w-12 h-12 rounded-full bg-white/80 backdrop-blur flex items-center justify-center shadow-lg group-hover:shadow-amethyst/30 transition-shadow">
+                        <svg class="w-8 h-8 text-amethyst" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C8.5 2 6 4.5 6 7c0 1.5.5 2.8 1.3 3.8C5.5 11.5 4 13.2 4 15.5c0 2.5 2 4.5 4.5 4.5h11c2.5 0 4.5-2 4.5-4.5 0-2.3-1.5-4-3.3-4.7.8-1 1.3-2.3 1.3-3.8 0-2.5-2.5-5-6-5zm0 2c2.5 0 4 1.5 4 3s-1.5 3-4 3-4-1.5-4-3 1.5-3 4-3z"/>
+                        </svg>
+                    </div>
+                    <span class="font-script text-2xl text-dolphin hidden sm:block">Adele's</span>
+                </a>
+
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-dolphin hover:text-amethyst-dark font-medium transition-colors relative group">
+                        Home
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-amethyst transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#about" class="text-dolphin hover:text-amethyst-dark font-medium transition-colors relative group">
+                        About Adele
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-amethyst transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#creations" class="text-dolphin hover:text-amethyst-dark font-medium transition-colors relative group">
+                        Our Creations
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-amethyst transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#order" class="px-6 py-2.5 bg-dolphin text-linen rounded-full font-medium hover:bg-dolphin-light transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 btn-shine">
+                        Order Now
+                    </a>
+                    <a href="#subscribe" class="px-6 py-2.5 border-2 border-dolphin text-dolphin rounded-full font-medium hover:bg-dolphin hover:text-linen transition-all">
+                        Subscribe
+                    </a>
+                </div>
+
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg hover:bg-amethyst/10 transition-colors">
+                    <svg class="w-6 h-6 text-dolphin" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="md:hidden hidden bg-linen/95 backdrop-blur-lg border-t border-amethyst/20">
+            <div class="px-4 py-6 space-y-4">
+                <a href="#home" class="block text-dolphin font-medium py-2 hover:text-amethyst-dark transition-colors">Home</a>
+                <a href="#about" class="block text-dolphin font-medium py-2 hover:text-amethyst-dark transition-colors">About Adele</a>
+                <a href="#creations" class="block text-dolphin font-medium py-2 hover:text-amethyst-dark transition-colors">Our Creations</a>
+                <a href="#order" class="block text-dolphin font-medium py-2 hover:text-amethyst-dark transition-colors">Order a Cake</a>
+                <a href="#subscribe" class="block text-dolphin font-medium py-2 hover:text-amethyst-dark transition-colors">Subscribe</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 hero-parallax" style="background-image: url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');">
+            <div class="absolute inset-0 bg-gradient-to-b from-linen/40 via-linen/20 to-linen"></div>
+        </div>
+
+        <div class="absolute top-20 left-[10%] animate-float hidden lg:block">
+            <svg class="w-16 h-16 text-amethyst/40" viewBox="0 0 64 64" fill="currentColor">
+                <path class="butterfly-wing-left" d="M32 32 C20 10, 5 15, 8 28 C10 38, 25 35, 32 32Z"/>
+                <path class="butterfly-wing-right" d="M32 32 C44 10, 59 15, 56 28 C54 38, 39 35, 32 32Z"/>
+                <path class="butterfly-wing-left" d="M32 32 C22 45, 10 50, 12 40 C14 32, 25 35, 32 32Z" opacity="0.7"/>
+                <path class="butterfly-wing-right" d="M32 32 C42 45, 54 50, 52 40 C50 32, 39 35, 32 32Z" opacity="0.7"/>
+            </svg>
+        </div>
+        <div class="absolute top-40 right-[15%] animate-float-delayed hidden lg:block">
+            <svg class="w-12 h-12 text-amethyst/30" viewBox="0 0 64 64" fill="currentColor">
+                <path class="butterfly-wing-left" d="M32 32 C20 10, 5 15, 8 28 C10 38, 25 35, 32 32Z"/>
+                <path class="butterfly-wing-right" d="M32 32 C44 10, 59 15, 56 28 C54 38, 39 35, 32 32Z"/>
+            </svg>
+        </div>
+        <div class="absolute bottom-32 left-[20%] animate-float-slow hidden lg:block">
+            <svg class="w-10 h-10 text-dolphin/25" viewBox="0 0 64 64" fill="currentColor">
+                <path class="butterfly-wing-left" d="M32 32 C20 10, 5 15, 8 28 C10 38, 25 35, 32 32Z"/>
+                <path class="butterfly-wing-right" d="M32 32 C44 10, 59 15, 56 28 C54 38, 39 35, 32 32Z"/>
+            </svg>
+        </div>
+
+        <svg class="swirl-decoration top-10 left-0 w-64 h-64 text-amethyst/10" viewBox="0 0 200 200">
+            <path d="M20,100 Q50,20 100,50 T180,100" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M20,120 Q60,40 120,70 T180,120" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <svg class="swirl-decoration bottom-10 right-0 w-64 h-64 text-amethyst/10" viewBox="0 0 200 200">
+            <path d="M180,100 Q150,20 100,50 T20,100" fill="none" stroke="currentColor" stroke-width="2"/>
+        </svg>
+
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto pt-20">
+            <div class="mb-8 inline-block">
+                <img src="adeles-logo.jpeg" alt="Adele's Sweet Creations Logo" class="w-40 h-40 md:w-56 md:h-56 mx-auto rounded-full shadow-2xl border-4 border-white/50 animate-scale-in">
+            </div>
+
+            <p class="text-amethyst-dark font-medium tracking-[0.3em] uppercase text-sm md:text-base mb-4 animate-fade-in-up" style="animation-delay: 0.2s">
+                Bespoke Cake & Bakery Studio
+            </p>
+
+            <h1 class="font-script text-5xl md:text-7xl lg:text-8xl text-dolphin mb-6 leading-tight animate-fade-in-up" style="animation-delay: 0.4s">
+                Every bite is a<br>
+                <span class="text-amethyst">sweet celebration</span>
+            </h1>
+
+            <p class="text-dolphin-light text-lg md:text-xl max-w-2xl mx-auto mb-10 font-light animate-fade-in-up" style="animation-delay: 0.6s">
+                Handcrafted with love, baked with passion. From Sunday family traditions to your special moments — 
+                every creation tells a story of sweetness and joy.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in-up" style="animation-delay: 0.8s">
+                <a href="#order" class="px-10 py-4 bg-dolphin text-linen rounded-full font-semibold text-lg hover:bg-dolphin-light transition-all shadow-xl hover:shadow-2xl transform hover:-translate-y-1 btn-shine flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                    </svg>
+                    Request a Custom Cake Quote
+                </a>
+                <a href="#creations" class="px-10 py-4 bg-white/80 backdrop-blur text-dolphin rounded-full font-semibold text-lg border-2 border-amethyst/30 hover:border-amethyst hover:bg-white transition-all shadow-lg flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                    </svg>
+                    View Our Creations
+                </a>
+            </div>
+
+            <div class="mt-16 animate-bounce">
+                <a href="#about" class="text-dolphin/50 hover:text-dolphin transition-colors">
+                    <svg class="w-8 h-8 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ABOUT ADELE SECTION ==================== -->
+    <section id="about" class="py-24 md:py-32 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-amethyst/5 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-dolphin/5 rounded-full blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <div class="reveal relative">
+                    <div class="relative">
+                        <div class="rounded-3xl overflow-hidden shadow-2xl border-4 border-white/60">
+                            <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                 alt="Adele baking with love" 
+                                 class="w-full h-[500px] object-cover hover:scale-105 transition-transform duration-700">
+                        </div>
+
+                        <div class="absolute -bottom-6 -right-6 bg-white rounded-2xl shadow-xl p-6 border border-amethyst/20 max-w-xs">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="w-10 h-10 rounded-full bg-amethyst/20 flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-amethyst-dark" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/>
+                                    </svg>
+                                </div>
+                                <span class="font-script text-2xl text-dolphin">Made with Love</span>
+                            </div>
+                            <p class="text-dolphin-light text-sm">Every recipe passed down through generations</p>
+                        </div>
+
+                        <div class="absolute -top-4 -left-4 animate-float">
+                            <svg class="w-14 h-14 text-amethyst/40" viewBox="0 0 64 64" fill="currentColor">
+                                <path class="butterfly-wing-left" d="M32 32 C20 10, 5 15, 8 28 C10 38, 25 35, 32 32Z"/>
+                                <path class="butterfly-wing-right" d="M32 32 C44 10, 59 15, 56 28 C54 38, 39 35, 32 32Z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="h-px w-12 bg-amethyst"></div>
+                        <span class="text-amethyst-dark font-medium tracking-widest uppercase text-sm">Our Story</span>
+                    </div>
+
+                    <h2 class="font-script text-4xl md:text-5xl lg:text-6xl text-dolphin mb-6">
+                        The Heart Behind<br>Every Creation
+                    </h2>
+
+                    <div class="space-y-5 text-dolphin-light leading-relaxed text-lg">
+                        <p>
+                            Hi, I'm <strong class="text-dolphin">Adele</strong> — a passionate baker who turned her Sunday family baking tradition into a dream come true. 
+                            What started as a little girl standing on a stool beside my grandmother, flour dusting my cheeks and laughter filling the kitchen, 
+                            has blossomed into <strong class="text-dolphin">Adele's Sweet Creations</strong>.
+                        </p>
+                        <p>
+                            I believe baking is a <strong class="text-dolphin">God-given talent</strong> — a way to spread sweetness, joy, and love into the world, 
+                            one bite at a time. Every cake I create is more than dessert; it's a centerpiece of celebration, a memory in the making, 
+                            and a testament to the beauty of handmade craftsmanship.
+                        </p>
+                        <p>
+                            From intimate birthday gatherings to grand wedding celebrations, I pour my heart into every detail — 
+                            because <em class="text-amethyst-dark">every bite should be a sweet celebration</em>.
+                        </p>
+                    </div>
+
+                    <div class="mt-8 flex items-center gap-4">
+                        <img src="adeles-logo.jpeg" alt="Adele's Signature" class="w-16 h-16 rounded-full border-2 border-amethyst/30">
+                        <div>
+                            <p class="font-script text-3xl text-dolphin">Adele</p>
+                            <p class="text-amethyst-dark text-sm">Founder & Head Baker</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-10 grid grid-cols-3 gap-6">
+                        <div class="text-center p-4 bg-white/60 rounded-2xl border border-amethyst/10">
+                            <p class="font-script text-3xl text-amethyst-dark">500+</p>
+                            <p class="text-dolphin-light text-sm mt-1">Happy Clients</p>
+                        </div>
+                        <div class="text-center p-4 bg-white/60 rounded-2xl border border-amethyst/10">
+                            <p class="font-script text-3xl text-amethyst-dark">100%</p>
+                            <p class="text-dolphin-light text-sm mt-1">Handmade</p>
+                        </div>
+                        <div class="text-center p-4 bg-white/60 rounded-2xl border border-amethyst/10">
+                            <p class="font-script text-3xl text-amethyst-dark">5★</p>
+                            <p class="text-dolphin-light text-sm mt-1">Rated Service</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CREATIONS GALLERY ==================== -->
+    <section id="creations" class="py-24 md:py-32 bg-gradient-to-b from-linen to-linen-dark relative">
+        <div class="absolute top-20 left-10 w-32 h-32 bg-amethyst/10 rounded-full blur-2xl"></div>
+        <div class="absolute bottom-20 right-10 w-40 h-40 bg-dolphin/10 rounded-full blur-2xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <div class="flex items-center justify-center gap-3 mb-4">
+                    <div class="h-px w-12 bg-amethyst"></div>
+                    <span class="text-amethyst-dark font-medium tracking-widest uppercase text-sm">Our Menu</span>
+                    <div class="h-px w-12 bg-amethyst"></div>
+                </div>
+                <h2 class="font-script text-5xl md:text-6xl text-dolphin mb-4">
+                    Sweet Creations
+                </h2>
+                <p class="text-dolphin-light text-lg max-w-2xl mx-auto">
+                    From classic favourites to bespoke masterpieces, each treat is baked fresh with premium ingredients and a whole lot of love.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="reveal gallery-item group relative rounded-3xl overflow-hidden shadow-lg cursor-pointer" style="transition-delay: 0.1s">
+                    <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Classic Cakes" 
+                         class="w-full h-80 object-cover transition-transform duration-700">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-dolphin/90 via-dolphin/40 to-transparent opacity-0 transition-opacity duration-500 flex flex-col justify-end p-6">
+                        <h3 class="font-script text-3xl text-linen mb-1">Classic Cakes</h3>
+                        <p class="text-linen/80 text-sm">Vanilla, chocolate, red velvet & more</p>
+                        <div class="mt-3 flex items-center gap-2 text-amethyst-light text-sm font-medium">
+                            <span>From R450</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </div>
+                    </div>
+                    <div class="absolute top-4 right-4 bg-amethyst text-white text-xs font-bold px-3 py-1 rounded-full">BESTSELLER</div>
+                </div>
+
+                <div class="reveal gallery-item group relative rounded-3xl overflow-hidden shadow-lg cursor-pointer" style="transition-delay: 0.2s">
+                    <img src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Wedding Cakes" 
+                         class="w-full h-80 object-cover transition-transform duration-700">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-dolphin/90 via-dolphin/40 to-transparent opacity-0 transition-opacity duration-500 flex flex-col justify-end p-6">
+                        <h3 class="font-script text-3xl text-linen mb-1">Wedding Cakes</h3>
+                        <p class="text-linen/80 text-sm">Elegant tiered creations for your big day</p>
+                        <div class="mt-3 flex items-center gap-2 text-amethyst-light text-sm font-medium">
+                            <span>Custom Quote</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal gallery-item group relative rounded-3xl overflow-hidden shadow-lg cursor-pointer" style="transition-delay: 0.3s">
+                    <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Freshly Baked Biscuits" 
+                         class="w-full h-80 object-cover transition-transform duration-700">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-dolphin/90 via-dolphin/40 to-transparent opacity-0 transition-opacity duration-500 flex flex-col justify-end p-6">
+                        <h3 class="font-script text-3xl text-linen mb-1">Biscuits & Cookies</h3>
+                        <p class="text-linen/80 text-sm">Buttery, crisp, and utterly delightful</p>
+                        <div class="mt-3 flex items-center gap-2 text-amethyst-light text-sm font-medium">
+                            <span>From R120/dozen</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal gallery-item group relative rounded-3xl overflow-hidden shadow-lg cursor-pointer" style="transition-delay: 0.4s">
+                    <img src="https://images.unsplash.com/photo-1519915028121-7d3463d20b13?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Delicious Tarts" 
+                         class="w-full h-80 object-cover transition-transform duration-700">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-dolphin/90 via-dolphin/40 to-transparent opacity-0 transition-opacity duration-500 flex flex-col justify-end p-6">
+                        <h3 class="font-script text-3xl text-linen mb-1">Fruit Tarts</h3>
+                        <p class="text-linen/80 text-sm">Fresh seasonal fruits on velvety custard</p>
+                        <div class="mt-3 flex items-center gap-2 text-amethyst-light text-sm font-medium">
+                            <span>From R180</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal gallery-item group relative rounded-3xl overflow-hidden shadow-lg cursor-pointer" style="transition-delay: 0.1s">
+                    <img src="https://images.unsplash.com/photo-1546552356-3fae876a61ca?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Homemade Scones" 
+                         class="w-full h-80 object-cover transition-transform duration-700">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-dolphin/90 via-dolphin/40 to-transparent opacity-0 transition-opacity duration-500 flex flex-col justify-end p-6">
+                        <h3 class="font-script text-3xl text-linen mb-1">Homemade Scones</h3>
+                        <p class="text-linen/80 text-sm">Soft, fluffy & perfect with tea</p>
+                        <div class="mt-3 flex items-center gap-2 text-amethyst-light text-sm font-medium">
+                            <span>From R150/dozen</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal gallery-item group relative rounded-3xl overflow-hidden shadow-lg cursor-pointer" style="transition-delay: 0.2s">
+                    <img src="https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Decorated Cupcakes" 
+                         class="w-full h-80 object-cover transition-transform duration-700">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-dolphin/90 via-dolphin/40 to-transparent opacity-0 transition-opacity duration-500 flex flex-col justify-end p-6">
+                        <h3 class="font-script text-3xl text-linen mb-1">Cupcakes</h3>
+                        <p class="text-linen/80 text-sm">Adorable bites of happiness</p>
+                        <div class="mt-3 flex items-center gap-2 text-amethyst-light text-sm font-medium">
+                            <span>From R180/dozen</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal gallery-item group relative rounded-3xl overflow-hidden shadow-lg cursor-pointer" style="transition-delay: 0.3s">
+                    <img src="https://images.unsplash.com/photo-1606983340126-99ab4feaa64a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Birthday Cakes" 
+                         class="w-full h-80 object-cover transition-transform duration-700">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-dolphin/90 via-dolphin/40 to-transparent opacity-0 transition-opacity duration-500 flex flex-col justify-end p-6">
+                        <h3 class="font-script text-3xl text-linen mb-1">Birthday Cakes</h3>
+                        <p class="text-linen/80 text-sm">Themed & personalised for all ages</p>
+                        <div class="mt-3 flex items-center gap-2 text-amethyst-light text-sm font-medium">
+                            <span>From R550</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal gallery-item group relative rounded-3xl overflow-hidden shadow-lg cursor-pointer bg-dolphin" style="transition-delay: 0.4s">
+                    <div class="w-full h-80 flex flex-col items-center justify-center p-6 text-center">
+                        <div class="w-16 h-16 rounded-full bg-amethyst/30 flex items-center justify-center mb-4">
+                            <svg class="w-8 h-8 text-linen" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-script text-3xl text-linen mb-2">Your Idea?</h3>
+                        <p class="text-linen/70 text-sm mb-4">Let's create something uniquely yours</p>
+                        <a href="#order" class="inline-flex items-center gap-2 px-6 py-2 bg-amethyst text-white rounded-full text-sm font-medium hover:bg-amethyst-dark transition-colors">
+                            Get a Quote
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ORDER FORM SECTION ==================== -->
+    <section id="order" class="py-24 md:py-32 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-dolphin via-dolphin to-amethyst-dark"></div>
+        <div class="absolute inset-0 opacity-10" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.4\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')"></div>
+
+        <div class="absolute top-20 left-[5%] animate-float hidden lg:block">
+            <svg class="w-20 h-20 text-white/15" viewBox="0 0 64 64" fill="currentColor">
+                <path class="butterfly-wing-left" d="M32 32 C20 10, 5 15, 8 28 C10 38, 25 35, 32 32Z"/>
+                <path class="butterfly-wing-right" d="M32 32 C44 10, 59 15, 56 28 C54 38, 39 35, 32 32Z"/>
+            </svg>
+        </div>
+        <div class="absolute bottom-20 right-[10%] animate-float-delayed hidden lg:block">
+            <svg class="w-16 h-16 text-white/10" viewBox="0 0 64 64" fill="currentColor">
+                <path class="butterfly-wing-left" d="M32 32 C20 10, 5 15, 8 28 C10 38, 25 35, 32 32Z"/>
+                <path class="butterfly-wing-right" d="M32 32 C44 10, 59 15, 56 28 C54 38, 39 35, 32 32Z"/>
+            </svg>
+        </div>
+
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 reveal">
+                <div class="flex items-center justify-center gap-3 mb-4">
+                    <div class="h-px w-12 bg-amethyst-light"></div>
+                    <span class="text-amethyst-light font-medium tracking-widest uppercase text-sm">Custom Orders</span>
+                    <div class="h-px w-12 bg-amethyst-light"></div>
+                </div>
+                <h2 class="font-script text-5xl md:text-6xl text-linen mb-4">
+                    Request a Custom Cake
+                </h2>
+                <p class="text-linen/70 text-lg max-w-2xl mx-auto">
+                    Tell us about your dream cake and we'll bring it to life. Fill in the details below and we'll get back to you within 24 hours.
+                </p>
+            </div>
+
+            <div class="reveal glass rounded-3xl p-8 md:p-12 shadow-2xl">
+                <form id="cakeOrderForm" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="orderName" class="block text-dolphin font-medium mb-2 text-sm">Full Name *</label>
+                            <input type="text" id="orderName" name="name" required
+                                   class="form-input w-full px-4 py-3 rounded-xl bg-white/80 border border-amethyst/20 text-dolphin placeholder-dolphin/40 focus:outline-none transition-all"
+                                   placeholder="Your name">
+                        </div>
+                        <div>
+                            <label for="orderEmail" class="block text-dolphin font-medium mb-2 text-sm">Email Address *</label>
+                            <input type="email" id="orderEmail" name="email" required
+                                   class="form-input w-full px-4 py-3 rounded-xl bg-white/80 border border-amethyst/20 text-dolphin placeholder-dolphin/40 focus:outline-none transition-all"
+                                   placeholder="you@example.com">
+                        </div>
+                        <div>
+                            <label for="orderPhone" class="block text-dolphin font-medium mb-2 text-sm">Contact Number *</label>
+                            <input type="tel" id="orderPhone" name="phone" required
+                                   class="form-input w-full px-4 py-3 rounded-xl bg-white/80 border border-amethyst/20 text-dolphin placeholder-dolphin/40 focus:outline-none transition-all"
+                                   placeholder="062 541 5184">
+                        </div>
+                        <div>
+                            <label for="orderDate" class="block text-dolphin font-medium mb-2 text-sm">Event Date *</label>
+                            <input type="date" id="orderDate" name="eventDate" required
+                                   class="form-input w-full px-4 py-3 rounded-xl bg-white/80 border border-amethyst/20 text-dolphin focus:outline-none transition-all">
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="orderOccasion" class="block text-dolphin font-medium mb-2 text-sm">Occasion / Theme *</label>
+                            <select id="orderOccasion" name="occasion" required
+                                    class="form-input w-full px-4 py-3 rounded-xl bg-white/80 border border-amethyst/20 text-dolphin focus:outline-none transition-all">
+                                <option value="">Select an occasion</option>
+                                <option value="birthday">Birthday</option>
+                                <option value="wedding">Wedding</option>
+                                <option value="anniversary">Anniversary</option>
+                                <option value="baby-shower">Baby Shower</option>
+                                <option value="bridal-shower">Bridal Shower</option>
+                                <option value="corporate">Corporate Event</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="orderGuests" class="block text-dolphin font-medium mb-2 text-sm">Estimated Guest Count *</label>
+                            <select id="orderGuests" name="guestCount" required
+                                    class="form-input w-full px-4 py-3 rounded-xl bg-white/80 border border-amethyst/20 text-dolphin focus:outline-none transition-all">
+                                <option value="">Number of guests</option>
+                                <option value="1-10">1 - 10</option>
+                                <option value="11-25">11 - 25</option>
+                                <option value="26-50">26 - 50</option>
+                                <option value="51-100">51 - 100</option>
+                                <option value="100+">100+</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="orderFlavours" class="block text-dolphin font-medium mb-2 text-sm">Flavours & Preferences *</label>
+                        <textarea id="orderFlavours" name="flavours" rows="3" required
+                                  class="form-input w-full px-4 py-3 rounded-xl bg-white/80 border border-amethyst/20 text-dolphin placeholder-dolphin/40 focus:outline-none transition-all resize-none"
+                                  placeholder="e.g. Vanilla sponge with strawberry filling, Chocolate ganache, Lemon drizzle..."></textarea>
+                    </div>
+
+                    <div>
+                        <label for="orderNotes" class="block text-dolphin font-medium mb-2 text-sm">Special Requests / Design Notes</label>
+                        <textarea id="orderNotes" name="notes" rows="3"
+                                  class="form-input w-full px-4 py-3 rounded-xl bg-white/80 border border-amethyst/20 text-dolphin placeholder-dolphin/40 focus:outline-none transition-all resize-none"
+                                  placeholder="Any dietary requirements, colour themes, specific design ideas, or inspiration photos you'd like to share..."></textarea>
+                    </div>
+
+                    <button type="submit" id="orderSubmitBtn"
+                            class="w-full py-4 bg-dolphin text-linen rounded-xl font-semibold text-lg hover:bg-dolphin-light transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 btn-shine flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
+                        <span id="orderBtnText">Submit My Cake Request</span>
+                        <div id="orderLoader" class="loader hidden"></div>
+                    </button>
+
+                    <p class="text-center text-dolphin/50 text-sm">
+                        We'll respond within 24 hours. For urgent orders, please WhatsApp or call us directly.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== NEWSLETTER / SUBSCRIBE SECTION ==================== -->
+    <section id="subscribe" class="py-24 md:py-32 bg-linen relative overflow-hidden">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-amethyst/5 rounded-full blur-3xl"></div>
+
+        <div class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="reveal">
+                <div class="w-20 h-20 mx-auto mb-6 bg-amethyst/10 rounded-full flex items-center justify-center">
+                    <svg class="w-10 h-10 text-amethyst-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                    </svg>
+                </div>
+
+                <div class="flex items-center justify-center gap-3 mb-4">
+                    <div class="h-px w-12 bg-amethyst"></div>
+                    <span class="text-amethyst-dark font-medium tracking-widest uppercase text-sm">Stay Connected</span>
+                    <div class="h-px w-12 bg-amethyst"></div>
+                </div>
+
+                <h2 class="font-script text-5xl md:text-6xl text-dolphin mb-4">
+                    Join Our Sweet Mailing List
+                </h2>
+                <p class="text-dolphin-light text-lg mb-10 max-w-xl mx-auto">
+                    Be the first to know about seasonal specials, new menu items, sweet baking stories, and exclusive offers — delivered straight to your inbox.
+                </p>
+
+                <form id="newsletterForm" class="max-w-md mx-auto">
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <input type="text" id="subFirstName" name="firstName" required
+                               class="form-input flex-1 px-5 py-4 rounded-full bg-white border-2 border-amethyst/20 text-dolphin placeholder-dolphin/40 focus:outline-none transition-all"
+                               placeholder="First Name">
+                        <input type="email" id="subEmail" name="email" required
+                               class="form-input flex-1 px-5 py-4 rounded-full bg-white border-2 border-amethyst/20 text-dolphin placeholder-dolphin/40 focus:outline-none transition-all"
+                               placeholder="Email Address">
+                    </div>
+                    <button type="submit" id="subSubmitBtn"
+                            class="mt-4 w-full sm:w-auto px-10 py-4 bg-dolphin text-linen rounded-full font-semibold text-lg hover:bg-dolphin-light transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 btn-shine flex items-center justify-center gap-2 mx-auto disabled:opacity-50 disabled:cursor-not-allowed">
+                        <span id="subBtnText">Subscribe to Sweet Updates</span>
+                        <div id="subLoader" class="loader hidden"></div>
+                    </button>
+                </form>
+
+                <p class="mt-4 text-dolphin/40 text-sm">
+                    No spam, ever. Unsubscribe anytime. We respect your privacy.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-dolphin text-linen/80 py-16 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-5">
+            <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <path d="M0,50 Q25,30 50,50 T100,50" fill="none" stroke="white" stroke-width="0.5"/>
+                <path d="M0,60 Q25,40 50,60 T100,60" fill="none" stroke="white" stroke-width="0.5"/>
+            </svg>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-12">
+                <div class="text-center md:text-left">
+                    <div class="flex items-center justify-center md:justify-start gap-3 mb-4">
+                        <img src="adeles-logo.jpeg" alt="Adele's Sweet Creations" class="w-14 h-14 rounded-full border-2 border-amethyst/30">
+                        <div>
+                            <h3 class="font-script text-3xl text-linen">Adele's</h3>
+                            <p class="text-amethyst-light text-xs tracking-widest uppercase">Sweet Creations</p>
+                        </div>
+                    </div>
+                    <p class="text-linen/60 text-sm leading-relaxed mb-4">
+                        Handcrafted bespoke cakes and sweet treats, baked with love and a sprinkle of joy for every special occasion.
+                    </p>
+                    <p class="font-script text-xl text-amethyst-light">"Every bite is a sweet celebration"</p>
+                </div>
+
+                <div class="text-center">
+                    <h4 class="font-serif text-lg text-linen mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-linen/60 hover:text-amethyst-light transition-colors text-sm">Home</a></li>
+                        <li><a href="#about" class="text-linen/60 hover:text-amethyst-light transition-colors text-sm">About Adele</a></li>
+                        <li><a href="#creations" class="text-linen/60 hover:text-amethyst-light transition-colors text-sm">Our Creations</a></li>
+                        <li><a href="#order" class="text-linen/60 hover:text-amethyst-light transition-colors text-sm">Order a Cake</a></li>
+                        <li><a href="#subscribe" class="text-linen/60 hover:text-amethyst-light transition-colors text-sm">Newsletter</a></li>
+                    </ul>
+                </div>
+
+                <div class="text-center md:text-right">
+                    <h4 class="font-serif text-lg text-linen mb-4">Get in Touch</h4>
+                    <div class="space-y-3">
+                        <a href="tel:0625415184" class="flex items-center justify-center md:justify-end gap-2 text-linen/60 hover:text-amethyst-light transition-colors text-sm">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                            </svg>
+                            062 541 5184
+                        </a>
+                        <a href="mailto:Adelerayners@gmail.com" class="flex items-center justify-center md:justify-end gap-2 text-linen/60 hover:text-amethyst-light transition-colors text-sm">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                            Adelerayners@gmail.com
+                        </a>
+                        <a href="https://instagram.com/adeles_sweetcreations" target="_blank" rel="noopener" 
+                           class="flex items-center justify-center md:justify-end gap-2 text-linen/60 hover:text-amethyst-light transition-colors text-sm">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+                            </svg>
+                            @adeles_sweetcreations
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 pt-8 border-t border-linen/10 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-linen/40 text-sm">&copy; 2026 Adele's Sweet Creations. All rights reserved.</p>
+                <p class="text-linen/40 text-sm">Baked with <span class="text-amethyst-light">love</span> in South Africa</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== SUCCESS MODAL ==================== -->
+    <div id="successModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4">
+        <div class="modal-backdrop absolute inset-0" id="modalBackdrop"></div>
+        <div class="relative bg-linen rounded-3xl shadow-2xl max-w-md w-full p-8 md:p-10 text-center transform scale-95 opacity-0 transition-all duration-500" id="modalContent">
+            <div class="absolute -top-6 left-1/2 -translate-x-1/2">
+                <svg class="w-16 h-16 text-amethyst" viewBox="0 0 64 64" fill="currentColor">
+                    <path class="butterfly-wing-left" d="M32 32 C20 10, 5 15, 8 28 C10 38, 25 35, 32 32Z"/>
+                    <path class="butterfly-wing-right" d="M32 32 C44 10, 59 15, 56 28 C54 38, 39 35, 32 32Z"/>
+                </svg>
+            </div>
+
+            <div class="mt-6">
+                <div class="w-20 h-20 mx-auto mb-6 bg-amethyst/10 rounded-full flex items-center justify-center">
+                    <svg class="w-10 h-10 text-amethyst-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                    </svg>
+                </div>
+
+                <h3 id="modalTitle" class="font-script text-4xl text-dolphin mb-3">Thank You!</h3>
+                <p id="modalMessage" class="text-dolphin-light mb-8">Your request has been received. We'll be in touch within 24 hours.</p>
+
+                <button id="modalCloseBtn" class="px-8 py-3 bg-dolphin text-linen rounded-full font-medium hover:bg-dolphin-light transition-all shadow-lg">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // ============================================================
+        // ADELE'S SWEET CREATIONS - MAIN JAVASCRIPT
+        // ============================================================
+        // This file handles:
+        // 1. Navigation (sticky header, mobile menu, smooth scroll)
+        // 2. Scroll reveal animations (Intersection Observer)
+        // 3. Form submissions with Google Sheets integration
+        // 4. Success modal handling
+        // 5. Parallax & decorative effects
+        // ============================================================
+
+        document.addEventListener('DOMContentLoaded', function() {
+
+            // ==================== NAVIGATION ====================
+            const navbar = document.getElementById('navbar');
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            // Sticky navbar with background on scroll
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('bg-linen/90', 'backdrop-blur-lg', 'shadow-lg');
+                } else {
+                    navbar.classList.remove('bg-linen/90', 'backdrop-blur-lg', 'shadow-lg');
+                }
+            });
+
+            // Mobile menu toggle
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Close mobile menu on link click
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // ==================== SCROLL REVEAL ANIMATIONS ====================
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // ==================== FORM CONFIGURATION ====================
+            // 
+            // IMPORTANT: Replace these endpoints with your actual Google Sheets integration.
+            // See the SETUP INSTRUCTIONS below for both options.
+            //
+            const CONFIG = {
+                // OPTION 1: SheetDB (Recommended for beginners)
+                // Sign up at https://sheetdb.io, connect your Google Sheet, and paste your API endpoint here.
+                // sheetDbOrderEndpoint: 'https://sheetdb.io/api/v1/YOUR_SHEETDB_ID',
+                // sheetDbNewsletterEndpoint: 'https://sheetdb.io/api/v1/YOUR_SHEETDB_ID_2',
+
+                // OPTION 2: Google Apps Script Web App (Free, no third-party service)
+                // Deploy a Google Apps Script as a web app (see instructions below) and paste the URL here.
+                // googleScriptOrderEndpoint: 'https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec',
+                // googleScriptNewsletterEndpoint: 'https://script.google.com/macros/s/YOUR_SCRIPT_ID_2/exec',
+
+                // CURRENT SETTING: Demo mode (logs to console, shows success modal)
+                // Set demoMode to false and configure endpoints above for production.
+                demoMode: true,
+
+                // Production endpoints (uncomment and fill in when ready)
+                orderEndpoint: '',
+                newsletterEndpoint: '',
+            };
+
+            // ==================== MODAL FUNCTIONS ====================
+            const modal = document.getElementById('successModal');
+            const modalContent = document.getElementById('modalContent');
+            const modalBackdrop = document.getElementById('modalBackdrop');
+            const modalCloseBtn = document.getElementById('modalCloseBtn');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalMessage = document.getElementById('modalMessage');
+
+            function showModal(title, message) {
+                modalTitle.textContent = title;
+                modalMessage.textContent = message;
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+
+                // Animate in
+                setTimeout(() => {
+                    modalContent.classList.remove('scale-95', 'opacity-0');
+                    modalContent.classList.add('scale-100', 'opacity-100');
+                }, 10);
+
+                document.body.style.overflow = 'hidden';
+            }
+
+            function hideModal() {
+                modalContent.classList.remove('scale-100', 'opacity-100');
+                modalContent.classList.add('scale-95', 'opacity-0');
+
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                    document.body.style.overflow = '';
+                }, 300);
+            }
+
+            modalCloseBtn.addEventListener('click', hideModal);
+            modalBackdrop.addEventListener('click', hideModal);
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') hideModal();
+            });
+
+            // ==================== HELPER FUNCTIONS ====================
+            function setLoading(btnId, loaderId, textId, isLoading) {
+                const btn = document.getElementById(btnId);
+                const loader = document.getElementById(loaderId);
+                const text = document.getElementById(textId);
+
+                btn.disabled = isLoading;
+                if (isLoading) {
+                    loader.classList.remove('hidden');
+                    text.classList.add('opacity-50');
+                } else {
+                    loader.classList.add('hidden');
+                    text.classList.remove('opacity-50');
+                }
+            }
+
+            // ==================== FORM A: CAKE ORDER FORM ====================
+            const cakeOrderForm = document.getElementById('cakeOrderForm');
+
+            cakeOrderForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+
+                setLoading('orderSubmitBtn', 'orderLoader', 'orderBtnText', true);
+
+                // Gather form data
+                const formData = {
+                    timestamp: new Date().toISOString(),
+                    name: document.getElementById('orderName').value.trim(),
+                    email: document.getElementById('orderEmail').value.trim(),
+                    phone: document.getElementById('orderPhone').value.trim(),
+                    eventDate: document.getElementById('orderDate').value,
+                    occasion: document.getElementById('orderOccasion').value,
+                    guestCount: document.getElementById('orderGuests').value,
+                    flavours: document.getElementById('orderFlavours').value.trim(),
+                    notes: document.getElementById('orderNotes').value.trim(),
+                    source: 'Website Order Form'
+                };
+
+                try {
+                    if (CONFIG.demoMode) {
+                        // DEMO MODE: Simulate API call
+                        console.log('=== CAKE ORDER FORM DATA ===');
+                        console.log(JSON.stringify(formData, null, 2));
+                        console.log('=============================');
+                        console.log('DEMO MODE: In production, this data would be sent to your Google Sheet.');
+                        console.log('See SETUP INSTRUCTIONS in the HTML comments to configure endpoints.');
+
+                        await new Promise(resolve => setTimeout(resolve, 1500)); // Simulate network delay
+
+                        showModal(
+                            'Request Received!',
+                            'Thank you for your cake enquiry, ' + formData.name.split(' ')[0] + '! We have received your request and will get back to you within 24 hours with a custom quote.'
+                        );
+                        cakeOrderForm.reset();
+
+                    } else if (CONFIG.orderEndpoint) {
+                        // PRODUCTION MODE: POST to configured endpoint
+                        const response = await fetch(CONFIG.orderEndpoint, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(formData)
+                        });
+
+                        if (!response.ok) throw new Error('Network response was not ok');
+
+                        showModal(
+                            'Request Received!',
+                            'Thank you for your cake enquiry, ' + formData.name.split(' ')[0] + '! We will get back to you within 24 hours with a custom quote.'
+                        );
+                        cakeOrderForm.reset();
+                    } else {
+                        throw new Error('No endpoint configured. Please set CONFIG.orderEndpoint or enable demoMode.');
+                    }
+
+                } catch (error) {
+                    console.error('Form submission error:', error);
+                    showModal(
+                        'Oops!',
+                        'Something went wrong. Please try again, or contact us directly at 062 541 5184.'
+                    );
+                } finally {
+                    setLoading('orderSubmitBtn', 'orderLoader', 'orderBtnText', false);
+                }
+            });
+
+            // ==================== FORM B: NEWSLETTER FORM ====================
+            const newsletterForm = document.getElementById('newsletterForm');
+
+            newsletterForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+
+                setLoading('subSubmitBtn', 'subLoader', 'subBtnText', true);
+
+                const formData = {
+                    timestamp: new Date().toISOString(),
+                    firstName: document.getElementById('subFirstName').value.trim(),
+                    email: document.getElementById('subEmail').value.trim(),
+                    source: 'Website Newsletter'
+                };
+
+                try {
+                    if (CONFIG.demoMode) {
+                        console.log('=== NEWSLETTER SIGNUP DATA ===');
+                        console.log(JSON.stringify(formData, null, 2));
+                        console.log('===============================');
+                        console.log('DEMO MODE: In production, this data would be sent to your Google Sheet.');
+
+                        await new Promise(resolve => setTimeout(resolve, 1200));
+
+                        showModal(
+                            'Welcome to the Family!',
+                            'Hi ' + formData.firstName + '! You are now subscribed to our Sweet Mailing List. Expect delicious updates, seasonal specials, and sweet baking stories in your inbox!'
+                        );
+                        newsletterForm.reset();
+
+                    } else if (CONFIG.newsletterEndpoint) {
+                        const response = await fetch(CONFIG.newsletterEndpoint, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(formData)
+                        });
+
+                        if (!response.ok) throw new Error('Network response was not ok');
+
+                        showModal(
+                            'Welcome to the Family!',
+                            'Hi ' + formData.firstName + '! You are now subscribed. Expect delicious updates in your inbox!'
+                        );
+                        newsletterForm.reset();
+                    } else {
+                        throw new Error('No endpoint configured. Please set CONFIG.newsletterEndpoint or enable demoMode.');
+                    }
+
+                } catch (error) {
+                    console.error('Newsletter submission error:', error);
+                    showModal(
+                        'Oops!',
+                        'Something went wrong. Please try again, or contact us directly.'
+                    );
+                } finally {
+                    setLoading('subSubmitBtn', 'subLoader', 'subBtnText', false);
+                }
+            });
+
+            // ==================== PARALLAX EFFECT (subtle) ====================
+            const heroSection = document.getElementById('home');
+            window.addEventListener('scroll', () => {
+                const scrolled = window.pageYOffset;
+                const heroContent = heroSection.querySelector('.relative.z-10');
+                if (heroContent && scrolled < window.innerHeight) {
+                    heroContent.style.transform = `translateY(${scrolled * 0.3}px)`;
+                }
+            });
+
+            // ==================== ACTIVE NAV LINK HIGHLIGHTING ====================
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('nav a[href^="#"]');
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 100;
+                    if (window.scrollY >= sectionTop) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('text-amethyst-dark');
+                    if (link.getAttribute('href') === '#' + current) {
+                        link.classList.add('text-amethyst-dark');
+                    }
+                });
+            });
+
+        });
+    </script>
+
+    <!--
+    ═══════════════════════════════════════════════════════════════════════════════
+    GOOGLE SHEETS INTEGRATION — SETUP INSTRUCTIONS
+    ═══════════════════════════════════════════════════════════════════════════════
+
+    This website is fully static (no backend server). To make the forms actually
+    save data to Google Sheets, you have TWO options. Choose the one that works
+    best for you:
+
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    OPTION 1: SheetDB (Easiest — Recommended for Beginners)
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+    SheetDB is a free service that turns any Google Sheet into a REST API.
+
+    Step 1: Create two Google Sheets:
+        • Sheet A (Orders): Columns: timestamp | name | email | phone | eventDate 
+          | occasion | guestCount | flavours | notes | source
+        • Sheet B (Subscribers): Columns: timestamp | firstName | email | source
+
+    Step 2: Go to https://sheetdb.io and sign up for a free account.
+
+    Step 3: Connect each Google Sheet to SheetDB. You will get two API endpoints
+            that look like:
+            https://sheetdb.io/api/v1/xxxxxxxxxxxx
+
+    Step 4: In the JavaScript above, update the CONFIG object:
+
+        const CONFIG = {
+            demoMode: false,
+            orderEndpoint: 'https://sheetdb.io/api/v1/YOUR_ORDER_SHEET_ID',
+            newsletterEndpoint: 'https://sheetdb.io/api/v1/YOUR_NEWSLETTER_SHEET_ID',
+        };
+
+    Step 5: Save and deploy. Done! Form submissions will now write directly to
+            your Google Sheets in real-time.
+
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    OPTION 2: Google Apps Script Web App (100% Free, No Third-Party Service)
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+    This option uses Google's own free scripting platform. No external services.
+
+    ── PART A: Create the Google Sheets ──────────────────────────────────────────
+
+    1. Open Google Drive and create two new Google Sheets:
+       • "Adele Orders" with these headers in Row 1:
+         A: timestamp | B: name | C: email | D: phone | E: eventDate | 
+         F: occasion | G: guestCount | H: flavours | I: notes | J: source
+
+       • "Adele Newsletter" with these headers in Row 1:
+         A: timestamp | B: firstName | C: email | D: source
+
+    ── PART B: Create the Apps Script for Orders ─────────────────────────────────
+
+    2. Open "Adele Orders" Google Sheet.
+    3. Go to Extensions → Apps Script.
+    4. Delete the default code and paste this EXACT script:
+
+    ┌─────────────────────────────────────────────────────────────────────────────┐
+    │  function doPost(e) {                                                       │
+    │    var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();      │
+    │    var data = JSON.parse(e.postData.contents);                              │
+    │                                                                             │
+    │    sheet.appendRow([                                                        │
+    │      data.timestamp || new Date().toISOString(),                            │
+    │      data.name || '',                                                       │
+    │      data.email || '',                                                      │
+    │      data.phone || '',                                                      │
+    │      data.eventDate || '',                                                  │
+    │      data.occasion || '',                                                   │
+    │      data.guestCount || '',                                                 │
+    │      data.flavours || '',                                                   │
+    │      data.notes || '',                                                      │
+    │      data.source || 'Website'                                               │
+    │    ]);                                                                      │
+    │                                                                             │
+    │    return ContentService.createTextOutput(                                  │
+    │      JSON.stringify({ status: 'success', message: 'Order recorded' })       │
+    │    ).setMimeType(ContentService.MimeType.JSON);                             │
+    │  }                                                                          │
+    │                                                                             │
+    │  function doGet(e) {                                                        │
+    │    return ContentService.createTextOutput(                                  │
+    │      JSON.stringify({ status: 'ok', message: 'API is running' })            │
+    │    ).setMimeType(ContentService.MimeType.JSON);                             │
+    │  }                                                                          │
+    └─────────────────────────────────────────────────────────────────────────────┘
+
+    5. Click "Deploy" → "New deployment".
+    6. Click the gear icon next to "Type" and select "Web app".
+    7. Set "Execute as" to "Me".
+    8. Set "Who has access" to "Anyone".
+    9. Click "Deploy" and authorize the script when prompted.
+    10. Copy the Web App URL (looks like: https://script.google.com/macros/s/.../exec)
+
+    ── PART C: Create the Apps Script for Newsletter ─────────────────────────────
+
+    11. Open "Adele Newsletter" Google Sheet.
+    12. Go to Extensions → Apps Script.
+    13. Paste this script:
+
+    ┌─────────────────────────────────────────────────────────────────────────────┐
+    │  function doPost(e) {                                                       │
+    │    var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();      │
+    │    var data = JSON.parse(e.postData.contents);                              │
+    │                                                                             │
+    │    sheet.appendRow([                                                        │
+    │      data.timestamp || new Date().toISOString(),                            │
+    │      data.firstName || '',                                                  │
+    │      data.email || '',                                                      │
+    │      data.source || 'Website'                                               │
+    │    ]);                                                                      │
+    │                                                                             │
+    │    return ContentService.createTextOutput(                                  │
+    │      JSON.stringify({ status: 'success', message: 'Subscribed' })           │
+    │    ).setMimeType(ContentService.MimeType.JSON);                             │
+    │  }                                                                          │
+    │                                                                             │
+    │  function doGet(e) {                                                        │
+    │    return ContentService.createTextOutput(                                  │
+    │      JSON.stringify({ status: 'ok', message: 'API is running' })            │
+    │    ).setMimeType(ContentService.MimeType.JSON);                             │
+    │  }                                                                          │
+    └─────────────────────────────────────────────────────────────────────────────┘
+
+    14. Deploy as a Web App (same steps as above) and copy the URL.
+
+    ── PART D: Update the Website Config ─────────────────────────────────────────
+
+    15. In this HTML file, find the CONFIG object in the JavaScript and update:
+
+        const CONFIG = {
+            demoMode: false,
+            orderEndpoint: 'https://script.google.com/macros/s/YOUR_ORDER_SCRIPT_ID/exec',
+            newsletterEndpoint: 'https://script.google.com/macros/s/YOUR_NEWSLETTER_SCRIPT_ID/exec',
+        };
+
+    16. Save, re-upload, and test! Your forms will now write directly to Google Sheets.
+
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    IMPORTANT NOTES
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+    • The website is currently in DEMO MODE (demoMode: true). This means form
+      submissions are logged to the browser console but NOT sent anywhere.
+      Change demoMode to false and set endpoints to go live.
+
+    • If using Google Apps Script, you may need to handle CORS. The script above
+      returns JSON which works for most modern browsers. If you encounter CORS
+      issues, add this header to the doPost function:
+
+      var output = ContentService.createTextOutput(JSON.stringify({...}));
+      return output.setMimeType(ContentService.MimeType.JSON);
+
+    • For production, consider adding form validation, rate limiting, and
+      spam protection (e.g., honeypot fields or reCAPTCHA).
+
+    • The success modal provides beautiful user feedback regardless of which
+      backend option you choose.
+
+    ═══════════════════════════════════════════════════════════════════════════════
+    -->
+
+</body>
+</html>
